@@ -1,0 +1,184 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+symbols.map}
+\pdfmapfile{+cmextra.map}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\vp}{v_p}
+\newcommand{\Z}{\mathbb{Z}}
+\title{A conditional classification of powerful Cullen and Woodall numbers}
+\author{anonymous}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A positive integer is powerful if each of its prime divisors has exponent at least two. Pham's recent rational Kummer spectral estimates give an explicit finite range for powerful members of the Cullen and Woodall sequences, but leave the bounded classification open (Corollary 8.1(i) and Remark 8.2 of \cite{pham}). We complete that remaining computation with exact arithmetic, using trial division, Pocklington certificates and a Lucas sequence primality criterion. For all positive indices up to $315$, the powerful members are exactly $C_2=9$, $C_3=25$ and $W_1=1$. Combined with Pham's cutoff, this gives a conditional classification for all positive indices. The finite computation is independent of the spectral hypotheses; its complete verifier, which requires only the Python standard library, accompanies this note.
+\end{abstract}
+
+\section{Statement and scope}
+For $n\geq 1$ let
+\[
+ C_n=n2^n+1,\qquad W_n=n2^n-1.
+\]
+We include $1$ among powerful integers by the vacuous prime-divisibility condition. The problem here is classification of powerful values, not merely perfect powers; for instance $72$ is powerful but is not a perfect power.
+
+\begin{theorem}[Conditional classification]\label{thm:main}
+Assume the cutoff in Pham \cite[Corollary 8.1(i)]{pham}: for all $n\geq316$, neither $C_n$ nor $W_n$ is powerful. Then for every positive integer $n$,
+\[
+ C_n\text{ is powerful}\iff n\in\{2,3\},
+ \qquad W_n\text{ is powerful}\iff n=1.
+\]
+\end{theorem}
+The cited cutoff is conditional on the spectral comparison and local estimates from the December 14, 2026 OpenAI preprint \cite[Theorem 3.5 and Lemmas 15.8--15.12]{emw}; see also \cite{spectral,tensor}. We use Pham's cutoff as an external mathematical input and do not provide an independent proof of it or of the OpenAI results. The contribution of this note is the exact finite verification, explicitly left incomplete in \cite[Remark 8.2]{pham}. No claim of an unconditional solution, formal verification of the spectral input, or priority over unpublished work is made.
+
+\section{The analytic cutoff}
+We recall the mechanism behind the cited result to make its role explicit. Put $A=n2^n$, $D=1$, and $B=A-\varepsilon$, where $\varepsilon\in\{1,-1\}$. In the Kummer comparison one uses $z^{12}=\varepsilon A$. Define, following \cite{pham},
+\[
+ \Delta_{12}(A)=\sum_{\substack{p\mid A\\p>3}}
+       \left(1-\frac{\vp(A)}{12}\right)_+\log p,
+ \qquad (t)_+=\max(t,0).
+\]
+For $p>3$ dividing $A$ we have $\vp(A)=\vp(n)\geq1$. Thus
+\[
+ \Delta_{12}(A)=\Delta_{12}(n)
+ \leq \frac{11}{12}\sum_{p\mid n}\vp(n)\log p
+ =\frac{11}{12}\log n.
+\]
+At $2$, the local defect used by Pham is
+$\bigl(2-\vp(A)/12\bigr)_+$, which is zero for $n\geq24$.
+The combined contribution of the defect and the local allowance at $3$ is bounded in \cite[Eq.~(8.1)]{pham} by a constant plus $(11/12)R_*\log n$, where $R_*$ is the positive spectral profile constant of that paper. The height term is $\log A=n\log2+\log n$. In particular the linear growth in $n$ dominates the logarithmic loss.
+
+More precisely, under the powerfulness hypothesis and for $n\geq300$, \cite[Eq.~(8.2)]{pham} obtains
+\[
+ g(n):=A_*n\log 2-\left(\frac{11}{12}R_*-A_*\right)\log n
+ \leq C_0+R_*\log3+0.001,
+\]
+with the constants as fixed in that reference. Pham reports strict violation for $n=316$ and monotonic increase thereafter, giving the cutoff in Theorem~\ref{thm:main}. We deliberately use the uniform bound $315$ for both sequences, rather than the separately sharpened bounds $311$ and $313$. The analytic assertions of this section are not part of the new computational certificate.
+
+\section{Exact certificates for the finite range}
+For $N>1$, a prime $p$ with $p\mid N$ and $p^2\nmid N$ suffices to exclude powerfulness. If $N$ itself is prime it is automatically excluded. All integer computations below are exact.
+
+\begin{lemma}[Pocklington-type certificate]\label{lem:pock}
+Let $N>1$ and let $F=\prod_jq_j^{e_j}$ be a known divisor of $N-1$, where the $q_j$ are distinct proven primes and $e_j\geq1$. If $F^2>N$ and for each $j$ there exists an integer $a_j$ satisfying
+\[
+ a_j^{N-1}\equiv1\pmod N,\qquad
+ \gcd(a_j^{(N-1)/q_j}-1,N)=1,
+\]
+then $N$ is prime.
+\end{lemma}
+\begin{proof}
+If $r$ is any prime divisor of $N$, the order of $a_j$ in $(\Z/r\Z)^\times$ divides $N-1$ but does not divide $(N-1)/q_j$. Hence that order is divisible by $q_j^{v_{q_j}(N-1)}$, and in particular by $q_j^{e_j}$. By Lagrange's theorem, each $q_j^{e_j}$ divides $r-1$. Coprimality of the prime powers gives $F\mid r-1$, so $r\geq F+1>\sqrt{N}$. Every composite $N$ has a prime divisor at most $\sqrt{N}$, a contradiction.
+\end{proof}
+
+\begin{lemma}[Lucas sequence certificate]\label{lem:lucas}
+Let $N>1$ be an odd integer, $P,Q$ integers, $D=P^2-4Q$, and $t=2^{v_2(N+1)}$. Define $U_0=0$, $U_1=1$, $U_{k+2}=P U_{k+1}-Q U_k$. Suppose
+\[
+ \gcd(2QD,N)=1,\quad (t-1)^2>N,
+ \quad U_{N+1}\equiv 0\pmod N,
+ \quad \gcd(U_{(N+1)/2},N)=1.
+\]
+Then $N$ is prime.
+\end{lemma}
+\begin{proof}
+For any prime $r\mid N$, the roots $\alpha,\beta$ of $X^2-PX+Q$ in $\mathbb F_{r^2}$ are distinct and nonzero by the gcd hypothesis. The recurrence yields
+$U_k=(\alpha^k-\beta^k)/(\alpha-\beta)$ in that field. The multiplicative order $d$ of $\alpha/\beta$ divides $N+1$ but not $(N+1)/2$, so $t\mid d$. If both roots belong to $\mathbb F_r$ then $d\mid r-1$; otherwise Frobenius interchanges the roots, so $(\alpha/\beta)^r=\beta/\alpha$ and $d\mid r+1$. In either case $r\geq t-1>\sqrt N$, ruling out compositeness.
+\end{proof}
+For the Lucas computation the verifier represents elements of
+$(\Z/N\Z)[X]/(X^2-PX+Q)$ by pairs $(a,b)$ representing $a+bX$.
+The coefficient of $X$ in $X^k$ is $U_k$, obtained by binary exponentiation. This works over the residue ring without assuming that $N$ is prime.
+
+\begin{proposition}[Unconditional finite classification]\label{prop:finite}
+For $1\leq n\leq315$, the only powerful values among $C_n$ and $W_n$ are $C_2=9$, $C_3=25$, and $W_1=1$.
+\end{proposition}
+\begin{proof}
+The following finite procedure and its complete certificate data are supplied in the accompanying Python verifier. First sieve the primes at most $10^6$ by the Eratosthenes sieve. For each of the $630$ pairs $(s,n)$, $s\in\{1,-1\}$, $1\leq n\leq315$, compute $N=n2^n+s$. The three asserted powerful cases are checked directly. For every other pair proceed as follows:
+\begin{enumerate}
+\item Test all sieved primes until one satisfying $N\equiv0\pmod p$ and $N\not\equiv0\pmod {p^2}$ is found, if any.
+\item For each remaining composite candidate listed in Table~\ref{tab:witness}, check the displayed divisor exactly and prove its primality. A candidate at most $10^{12}$ is proved prime by trial division up to its square root using the sieve. For larger primes use Lemma~\ref{lem:pock}, recursively certifying all factor primes; the factors and bases are stored in the verifier.
+\item The seven remaining values are themselves prime. For $C_{141}$ and $W_{81}$ use Lemma~\ref{lem:pock}. For the other five Woodall values use Lemma~\ref{lem:lucas} with the parameters in Table~\ref{tab:lucas}.
+\end{enumerate}
+The execution of the supplied verifier gives the mutually exclusive counts in Table~\ref{tab:counts}. The counts sum to $630$, and every nonexceptional case has an explicit certificate of a prime with exponent one. Finally, $9=3^2$, $25=5^2$ and $1$ meet the definition.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lr}\toprule
+Classification & Count\\\midrule
+Prime divisor at most $10^6$ of exponent one & 593\\
+Larger certified divisor of exponent one & 27\\
+Whole value certified prime (after small-prime sieve) & 7\\
+Powerful values & 3\\\midrule
+Total & 630\\\bottomrule
+\end{tabular}
+\caption{Results of the complete bounded verification.}\label{tab:counts}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{rl@{\quad}rl}\toprule
+$n$ for $C_n$ & Prime divisor & $n$ for $W_n$ & Prime divisor\\\midrule
+28 & \texttt{8937209} & 58 & \texttt{1857484646311031239}\\
+49 & \texttt{340549971822769} & 72 & \texttt{434445574513}\\
+74 & \texttt{130860199} & 86 & \texttt{135794443084875897501689647}\\
+92 & \texttt{94957781} & 152 & \texttt{1369393}\\
+193 & \texttt{3578059} & 159 & \texttt{373495427413}\\
+208 & \texttt{4660549} & 168 & \texttt{793268863868329}\\
+229 & \texttt{301622720557} & 202 & \texttt{6349086310647768409304262792689}\\
+245 & \texttt{25935383} & 211 & \texttt{1523978951215517}\\
+251 & \texttt{307653395464509967970123309} & 245 & \texttt{8857361882781395220427}\\
+252 & \texttt{18424659817} & 253 & \texttt{154319382407}\\
+285 & \texttt{30904835831} & 263 & \texttt{2026647209}\\
+293 & \texttt{12010369901} & 272 & \texttt{2416149541696444378932580061}\\
+303 & \texttt{72309071} & 278 & \texttt{9988463834053}\\
+308 & \texttt{12334837} &  & \\
+\bottomrule\end{tabular}
+\caption{The 27 larger witnesses. Each has valuation exactly one, verified by integer division. Candidate factors were taken from Mishima's factorization tables \cite{mishima}; the proof does not trust their primality.}\label{tab:witness}
+\end{table}
+\begin{table}[htbp]
+\centering
+\begin{tabular}{rrr}\toprule
+$n$ & $P$ & $Q$\\\midrule
+30&1&7\\
+75&1&7\\
+115&1&6\\
+123&1&5\\
+249&1&10\\\bottomrule
+\end{tabular}
+\caption{Lucas certificates for the five Woodall primes not handled by Pocklington.}\label{tab:lucas}
+\end{table}
+
+\section{Completion and reproducibility}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By the assumed cutoff, all powerful values occur at indices $n\leq315$. Proposition~\ref{prop:finite} classifies exactly those indices.
+\end{proof}
+To reproduce the unconditional bounded check, run from the manuscript directory
+\begin{verbatim}
+python3 verification/cullen_woodall_verify.py
+\end{verbatim}
+The output is
+\begin{verbatim}
+{'small': 593, 'large': 27, 'whole_prime': 7, 'exceptions': 3}
+630 cases checked. Powerful: C_2=9, C_3=25, W_1=1.
+\end{verbatim}
+No probabilistic primality inference, external factoring program, or network connection is required by the verifier. The large-factor list is merely certificate input; each entry is independently checked for divisibility, multiplicity, and primality. The bounded result is computational, not formalized in a proof assistant. The analytic cutoff is external. This is a short computational completion of the finite casework in \cite{pham}, not a new proof of its spectral inequality.
+
+\paragraph{AI disclosure.} This note was developed with substantial assistance from ChatGPT, which conducted the literature comparison, mathematical reasoning, certificate construction, computational verification and manuscript drafting. The submission is anonymous and open to independent mathematical review. No independent human verification of the full proof is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{pham}
+M. K. Pham, \emph{Rational Kummer spectral bounds: Lebesgue--Nagell, generalized Pillai, exponent-2 Fermat--Catalan, Leyland perfect powers, and Cullen--Woodall numbers}, preprint, 16 December 2026, Hexagon 2612.02660v1, especially Corollary 8.1(i) and Remark 8.2. \url{https://hexagonmath.org/2612.02660v1}.
+\bibitem{emw}
+OpenAI, \emph{The Erd\H{o}s--Mollin--Walsh conjecture and gaps in powerful progressions}, preprint, 14 December 2026, Theorem 3.5 and Lemmas 15.8--15.12. \url{https://github.com/openai/math}.
+\bibitem{spectral}
+OpenAI, \emph{Absolute spectral height inequalities on the projective line}, preprint, 14 December 2026. \url{https://github.com/openai/math}.
+\bibitem{tensor}
+OpenAI, \emph{Simultaneous adelic comparison and arithmetic tensor geometry}, preprint, 14 December 2026. \url{https://github.com/openai/math}.
+\bibitem{mishima}
+H. Mishima, \emph{Factorization results}, World Integer Factorization Center, Cullen and Riesel number tables.
+\url{https://www.asahi-net.or.jp/~KC2H-MSM/mathland/matha1/index.htm}.
+\end{thebibliography}
+\end{document}
