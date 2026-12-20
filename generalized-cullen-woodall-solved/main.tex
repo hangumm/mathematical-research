@@ -1,0 +1,129 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+symbols.map}
+\pdfmapfile{+cmextra.map}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\vp}{v_p}
+\title{Powerful generalized Cullen--Woodall numbers:\\a conditional complete classification}
+\author{anonymous}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the powerful values of $n2^{kn}\pm1$ for arbitrary positive integers $n,k$. Assuming the single-embedding $C_{12}$ spectral comparison and local estimates in Pham's December 17, 2026 preprint, we prove an explicit cutoff $kn\le231$. Exact arithmetic and independently checkable primality certificates then give the complete list of parameter triples. There are three distinct powerful values, $1,9,25$, represented by four triples. The finite computation does not assume any unproved primality test. The analytic comparison remains an external hypothesis.
+\end{abstract}
+
+\section{Statement and scope}
+A positive integer is powerful if every prime divisor occurs with exponent at least two; in particular $1$ is powerful. For $k=1$ the sequences below are the classical Cullen and Woodall numbers. Pham \cite[Corollary 8.1(i)]{kummer} bounded the indices of powerful classical Cullen and Woodall numbers by $315$. The present note establishes a uniform cutoff and classification for every positive $k$ using the more recent single-embedding comparison in \cite{pham}.
+
+\begin{theorem}[Conditional classification]\label{thm:main}
+Assume the $C_{12}$ comparison of \cite[Eq.~(5), Lemma 5.1]{pham} and the Kummer local valuation estimates cited there, with the stated numerical constants. For positive integers $n,k$ and $s\in\{-1,1\}$, the number $n2^{kn}+s$ is powerful if and only if
+\[
+(n,k,s)\in\{(1,1,-1),(1,3,1),(2,1,1),(3,1,1)\}.
+\]
+\end{theorem}
+The assumptions ultimately depend on OpenAI's spectral height inequality \cite[Theorem 10.2]{spectral} and local estimates in \cite[Lemmas 15.8--15.12]{emw}. This note does not independently establish those inputs. Its conclusions are conditional, and the finite verification is not a Lean formalization.
+
+\section{The uniform height cutoff}
+Put $m=kn$, $A=n2^m$, and $B=A+s$. Suppose $B$ is powerful and $m\ge24$. In the notation of \cite{pham}, apply the single-embedding $C_{12}$ comparison with
+\[
+ U^{12}=-sA,\quad T=17/2,\quad R=30/17,
+ \quad w_*=\sqrt{3/17}.
+\]
+The unramified good-prime gain, in the normalized scale $12/R$, is at least $\sigma\vp(B)\log p$ at $p\ge5$ dividing $B$, where
+\[
+ \sigma=\frac{6}{R}(2w_*-4/T)=1.256571\ldots.
+\]
+The split height is $h(P)=\log A/12+\log(1+A^{-1/6})/2$.
+Activate the good-prime flags with contact $c=\vp(B)\log p$ and weight $cw_*/2$; at $3\mid B$ use the contact $(v_3(B)-1)\log3$ with the same rescaling. Since $B$ is odd there is no active flag at $2$.
+
+The total contact is at least $\log B-\log3$. The product-formula line-mass bound used in \cite[Lemma 5.1(i)]{pham} gives the sufficient stability condition
+\[
+ \log B-\log3+R/w_*>2h(P)+\log2.
+\]
+Indeed the left side minus the right side is at least
+\[
+ \frac56\log A+\log(1-A^{-1})-\log3-\log2
+ -\log(1+A^{-1/6})+R/w_* .
+\]
+This is positive at $A=2^{24}$ and increases for $A\ge2^{24}$. The mark and the field are those of the $C_{12}$ setup in \cite{pham}.
+
+Define
+\[
+ \Delta(n)=\sum_{\substack{p\mid n\\p\ge5}}
+       \left(1-\frac{\vp(n)}{12}\right)_+\log p .
+\]
+The good-prime zero-weight defect in \cite[Lemma 5.1(ii)]{pham}, expressed in terms of the actual valuation $\vp(A)=\vp(n)$ at $p\ge5$, gives loss at most $6\Delta(n)$. At $2$ the zero-weight defect vanishes because $v_2(A)\ge24$. At $3$ the local valuation estimates of \cite[Lemma 5.1(iii)]{pham} and \cite[Theorem 2.1]{kummer} give a loss bounded above by
+\[
+ L_3=\begin{cases}
+ 6(3/2-v_3(n)/12)_+\log3,&3\mid n,\\
+ 6\log3,&3\nmid n,\;3\nmid B,\\
+ \sigma\log3,&3\mid B.
+ \end{cases}
+\]
+In the third case the missing contact at an active flag is one $\log3$. The case $v_3(B)=1$ already contradicts powerfulness. Therefore the normalized comparison yields
+\begin{equation}\label{eq:height}
+ \sigma\log B\le \log A+6\log(1+A^{-1/6})
+  +12\Phi_{12}(T)+6\Delta(n)+L_3 .
+\end{equation}
+Here $12\Phi_{12}(T)=2.209716\ldots$ is the constant evaluated in \cite{pham}. These are precisely the local inputs on which Theorem~\ref{thm:main} depends.
+
+Write $L_3^+$ for the above expression with $\sigma$ replaced by $1.26$ on the third branch. As $\sigma>1.256$, $12\Phi_{12}(T)<2.22$, and
+$\log B\ge\log A-1/(A-1)$, \eqref{eq:height} implies
+\begin{equation}\label{eq:refined}
+ 0.256\log A\le2.22 + 6\,2^{-\lfloor m/6\rfloor}
+      +\frac{1.256}{A-1}+6\Delta(n)+L_3^+.
+\end{equation}
+No transcendental rounding is needed in testing this necessary inequality: logarithms of positive integers are bounded by rational intervals using the convergent series
+\[
+ \log y=2\sum_{j=0}^\infty\frac{z^{2j+1}}{2j+1},
+ \qquad z=\frac{y-1}{y+1},\quad 1\le y\le2.
+\]
+For general integer arguments the verification scales by powers of $2$; the omitted tail after $J$ terms is at most
+$2z^{2J+1}/((2J+1)(1-z^2))$.
+
+Using $n\le m$, $\Delta(n)\le(11/12)\log n$ and $L_3^+\le9\log3$ in \eqref{eq:refined}, we obtain
+\[
+ 0.256m\log2-5.244\log m
+ \le2.22+3/8+9\log3+10^{-6}.
+\]
+The rational bounds in the supplied script show that at $m=232$ the difference of the two sides exceeds $0.122$. The derivative of the left side is positive for $m\ge232$. Consequently $kn\le231$, as required. The case $m<24$ is included in the finite examination.
+
+\section{Exact finite verification}
+We enumerate all positive integers $n,k$ with $kn\le231$ and both signs. For each distinct integer $B$ other than $1,9,25$, either the rational necessary condition \eqref{eq:refined} fails (or $v_3(B)=1$), or a certified prime $p$ satisfies $p\mid B$ and $p^2\nmid B$. The finite verifier uses the Python standard library alone.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Outcome & Number of parameter triples\\
+\midrule
+Excluded by refined bound or local valuation & 1514\\
+Certified simple prime divisor & 604\\
+Repeated integer already examined & 473\\
+Distinct powerful integers & 3\\
+\midrule
+Total & 2594\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For exact primality, trial division handles certificates up to $10^{12}$. Larger primes use the following criteria. For a factored $F\mid N-1$ with $F^2>N$, each prime $q\mid F$ has a witness $a$ such that $a^{N-1}\equiv1\pmod N$ and $\gcd(a^{(N-1)/q}-1,N)=1$. For every prime $r\mid N$ these assertions force $F\mid r-1$ by multiplicative order, hence $N$ is prime.
+
+For the Lucas alternative, let $F\mid N+1$ be factored, with $(F-1)^2>N$. Take a recurrence $U_0=0$, $U_1=1$, $U_{j+2}=P U_{j+1}-Q U_j$, with $\gcd(2Q(P^2-4Q),N)=1$. If $U_{N+1}\equiv0\pmod N$ and $\gcd(U_{(N+1)/q},N)=1$ for all prime $q\mid F$, the ratio of the two distinct roots of $X^2-PX+Q$ modulo any $r\mid N$ has order divisible by $F$ and dividing $r-1$ or $r+1$. Thus $r\ge F-1>\sqrt N$, proving primality. The recurrence is evaluated exactly by binary multiplication in the quotient polynomial ring. All factored primes are certified recursively, and the simple-divisor assertions are checked by exact division.
+
+The verifier reports the exceptional triples $(1,1,-1)$, $(1,3,1)$, $(2,1,1)$ and $(3,1,1)$, corresponding to $1,9,9,25$. This completes the conditional classification.
+
+\section*{Reproducibility and provenance}
+Run \texttt{python3 verification/verify.py} from the repository directory. The stored witness data and certificates are provided, together with the exact rational-bound routine and recorded run. The finite prime-divisor and numerical comparisons are unconditional; exclusions by the analytic inequality remain conditional. ChatGPT substantially assisted with the mathematical derivation, literature comparison, computational verification, and manuscript preparation. The manuscript is anonymous and has not received independent human expert review. No claim of priority over unpublished work is made.
+
+\begin{thebibliography}{9}
+\bibitem{pham} M. K. Pham, \emph{Spectral Height Bounds for Goormaghtigh's Conjecture and Powerful Repunits}, Hexagon 2612.03209v1, Dec. 17, 2026. \url{https://hexagonmath.org/2612.03209v1}.
+\bibitem{kummer} M. K. Pham, \emph{Rational Kummer Spectral Bounds: Lebesgue--Nagell, Generalized Pillai, Exponent-2 Fermat--Catalan, Leyland Perfect Powers, and Cullen--Woodall Numbers}, Hexagon 2612.02660v1, Dec. 16, 2026. \url{https://hexagonmath.org/2612.02660v1}.
+\bibitem{spectral} OpenAI, \emph{Absolute spectral height inequalities on the projective line}, preprint, Dec. 14, 2026. \url{https://github.com/openai/math}.
+\bibitem{emw} OpenAI, \emph{The Erd\H{o}s--Mollin--Walsh conjecture and gaps in powerful progressions}, preprint, Dec. 14, 2026. \url{https://github.com/openai/math}.
+\end{thebibliography}
+\end{document}

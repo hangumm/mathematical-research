@@ -1,0 +1,4 @@
+global cutoff margin > 0.12219497278515519
+{'analytic': 1514, 'witness': 604, 'duplicate': 473, 'exception_value': 3} total= 2594
+exceptions [((1, 1, -1), 1), ((1, 3, 1), 9), ((2, 1, 1), 9), ((3, 1, 1), 25)]
+certified all required prime factors

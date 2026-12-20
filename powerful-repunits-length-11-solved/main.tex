@@ -1,0 +1,143 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+symbols.map}
+\pdfmapfile{+cmextra.map}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\vp}{v_p}
+\title{Powerful repunits of length eleven:\\a conditional nonexistence theorem}
+\author{anonymous}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We consider $N_{11}(x)=1+x+\cdots+x^{10}$ for integers $|x|\ge2$. Pham's recent $C_{12}$ spectral comparison excludes powerful repunits for lengths at least twelve, and gives a finite base bound for length eleven. Assuming the same comparison and local estimates, we prove nonexistence at length eleven as well. An exact improvement of the good-prime gain for exponents at least three, combined with a nonsquare obstruction, reduces the finite check to 4088 signed bases. The supplied standard-library verifier certifies all cases using exact arithmetic. The analytic input remains conditional.
+\end{abstract}
+
+\section{Main result}
+Call a positive integer powerful when each prime divisor occurs with exponent at least two. Define
+\[
+ N(x)=N_{11}(x)=\frac{x^{11}-1}{x-1}.
+\]
+Pham \cite[Theorem 1.3]{pham} excludes powerful $N_n(x)$ for $n\ge12$ and $|x|\ge2$, and obtains the finite bound $|x|\le9{,}469{,}252$ for $n=11$. The contribution here is a stronger good-prime estimate, keeping the same cover and weights, and a completed finite check of the length-eleven case.
+
+\begin{theorem}[Conditional nonexistence]\label{thm:main}
+Assume the single-embedding $C_{12}$ comparison and local estimates in \cite[Eq.~(5), Lemma 5.1]{pham}, including the stated numerical constants, and the isolated-order-two gain formula of \cite[Lemma 2.4]{spectral}. Then $N(x)$ is not powerful for any integer $|x|\ge2$.
+\end{theorem}
+Together with \cite[Theorem 1.3]{pham}, this conditionally excludes powerful repunits for all lengths $n\ge11$. The analytic assumptions, depending on the OpenAI spectral preprints \cite{spectral,emw}, are not proved independently here. We make no claim of an unconditional or Lean-formalized solution.
+
+\section{Arithmetic preliminaries}
+\begin{lemma}\label{lem:prime}
+If $N(x)$ is powerful, all its prime factors are congruent to $1$ modulo $11$ and are at least $23$.
+\end{lemma}
+\begin{proof}
+If $11\mid N(x)$ then $x\equiv1\pmod{11}$ and by the binomial expansion of $x^{11}-1$ (equivalently LTE), $v_{11}(N(x))=1$. Otherwise any prime $p\mid N(x)$ is coprime to $x-1$, since reducing $N(x)$ modulo a divisor of $x-1$ gives $11$. It follows that $\operatorname{ord}_p(x)=11$, so $11\mid p-1$ and $p\ge23$.
+\end{proof}
+
+\begin{lemma}[Nonsquare obstruction]\label{lem:square}
+For every integer $|x|\ge2$, the positive integer $N(x)$ is not a square.
+\end{lemma}
+\begin{proof}
+Put $t=|x|$ and
+\[
+ Q(x)=256x^5+128x^4+96x^3+80x^2+70x+63.
+\]
+Direct multiplication gives
+\[
+ 256^2N(x)-Q(x)^2
+ =29568x^4+42240x^3+50556x^2+56716x+61567.
+\]
+For $t\ge256$, the triangle inequality gives $|Q(x)|>200t^5$ and an absolute upper bound $30000t^4$ for the right side. Hence
+\[
+ \left|256\sqrt{N(x)}-|Q(x)|\right|
+ <\frac{150}{t}<1.
+\]
+But $Q(x)$ is odd. If $N(x)$ were a square, the difference would be the absolute difference of an even integer and an odd integer, at least one. The remaining bases $2\le|x|<256$ are checked by exact integer square roots in the accompanying verifier.
+\end{proof}
+
+In particular, a powerful $N(x)$ must have a prime divisor with odd exponent at least three.
+
+\section{A stronger good-prime gain}
+Let $A=t^{11}$ and $B=|x^{11}-1|$. Assume $N(x)$ powerful. Apply the comparison of \cite[Eq.~(5), Lemma 5.1]{pham} with
+\[
+ T=17/2,\quad R=30/17,\quad w_*=\sqrt{3/17},\quad
+ \sigma=\frac{6}{R}(2w_*-4/T)=1.256571\ldots.
+\]
+If $p\mid N(x)$, Lemma~\ref{lem:prime} gives $p\ge23$ and $e=\vp(N(x))=\vp(B)\ge2$. The unramified Kummer local contact and first-derivative bounds are $c=e\log p$ and $d=(e-1)\log p$; see \cite[proof of Theorem 2.1]{kummer}. Use the weight $w_e\log p$ where $w_e=(e/2)w_*$. These are exactly the flags and weights of \cite[Lemma 5.1(i)]{pham}; thus its strict stability argument, including the degree-two case, is unchanged. The good-prime slot contributions are bounded below by the isolated-order-two formula of \cite[Lemma 2.4]{spectral}. After division by $\log p$, this gives the integral
+\[
+ g_e=\int_1^T \min\{uw_e,e-1,2e-uw_e\}\frac{du}{u^2}
+             -w_e\log2.
+\]
+For $e\ge2$, the breakpoints $(e-1)/w_e$ and $(e+1)/w_e$ lie in $(1,T)$. Integrating over the three pieces yields
+\begin{align*}
+ g_e
+ &=w_e\left[2+\log\frac{(e-1)(e+1)}{2Tw_e^2}\right]-\frac{2e}{T}\\
+ &=\frac e2(2w_*-4/T)+w_e\log\left(\frac43(1-e^{-2})\right).
+\end{align*}
+The second line follows from $w_*^2=3/(2T)$. For $e=2$ the logarithmic term is zero. For $e\ge3$, both the nonnegative logarithm and $w_e$ increase with $e$, so that
+\[
+ \frac{12}{R}w_e\log\left(\frac43(1-e^{-2})\right)
+ \ge\frac{12}{R}\frac{3w_*}{2}\log\frac{32}{27}>0.72.
+\]
+The last inequality is tested by exact rational intervals in the verifier. Therefore, in the normalized comparison, a prime of exponent at least three supplies an extra $0.72\log p$ beyond the baseline $\sigma e\log p$.
+
+Let $S$ be any set of distinct primes whose exponent in $N(x)$ is at least three. The other zero-weight defects and the costs at $2,3$ are unchanged from Pham's calculation. Incorporating the stronger good-prime bound into \cite[Eq.~(12)]{pham}, with the actual $\log N(x)$ in the left side, gives
+\begin{equation}\label{eq:height}
+ \sigma\log N(x)+0.72\sum_{p\in S}\log p
+ \le 11.5\log t+6\log(1+t^{-11/6})
+ +12\Phi_{12}(T)+6\log12 .
+\end{equation}
+Here $12\Phi_{12}(T)=2.209716\ldots$ is the archimedean constant evaluated in \cite{pham}. The elementary bound $N(x)\ge(t^{11}-1)/(t+1)$ implies
+\[
+ \log N(x)\ge10\log t-1/t-1/(t^{11}-1).
+\]
+Since $\sigma>1.2565$ and $12\Phi_{12}(T)<2.210$, for $t\ge1000$ equation \eqref{eq:height} implies
+\begin{equation}\label{eq:key}
+ 1.065\log t+0.72\sum_{p\in S}\log p\le17.13 .
+\end{equation}
+In deriving \eqref{eq:key} the archimedean and near-diagonal corrections are bounded using $t\ge1000$. All subsequent numerical comparisons are by rational interval arithmetic; the verifier uses $\log y=2\sum_{j\ge0}z^{2j+1}/(2j+1)$ for $z=(y-1)/(y+1)$ and $1\le y\le2$, with the geometric tail bound, and scales by powers of $2$.
+
+\section{Finite reduction by lifting roots}
+Suppose $t\ge1000$ and $N(x)$ is powerful. By Lemmas~\ref{lem:prime}--\ref{lem:square}, some prime $p\equiv1\pmod{11}$, $p\ge23$, satisfies $p^3\mid N(x)$. Applying \eqref{eq:key} with $S=\{p\}$ gives
+\[
+ t<1{,}200{,}000,\qquad p<800{,}000 .
+\]
+Both endpoints are certified by rational comparisons. For each eligible $p$, the ten nonidentity eleventh roots of unity modulo $p$ are generated from an element of order eleven. Each such root lifts uniquely modulo $p^3$: for $f(X)=X^{11}-1$, the derivative $f'(r)$ is invertible modulo $p$, and the lift of a root $r$ modulo $p^j$ is
+\[
+ r+p^j a,\qquad
+ a\equiv-\frac{f(r)}{p^j}\bigl(f'(r)\bigr)^{-1}\pmod p .
+\]
+These are exactly the relevant congruences since $p\nmid x-1$. Enumerating all signed $x$ in the displayed bound congruent to one of these lifts gives 2092 distinct large bases. There are 1996 further bases with $2\le|x|<1000$. The verifier independently regenerates the complete list.
+
+\section{Exact finite verification}
+Of the 4088 candidates, 1996 small and 1600 large bases admit a certified prime $q$ with $q\mid N(x)$ and $q^2\nmid N(x)$. For each of the remaining 492 large bases, divide $N(x)$ by every prime power supported at $q\le10^6$. Every residual is nonsquare, as checked by exact integer square roots. Since all prime divisors of $N(x)$ are either $11$ or $1\pmod{11}$, trial division over those primes suffices. Under the powerfulness assumption the nonsquare residual must contain a prime $q>10^6$ of odd exponent at least three. The earlier cube prime $p<800{,}000$ is distinct from $q$. Substituting $S=\{p,q\}$ in \eqref{eq:key} is impossible already at $t=1000$, $p=23$, and $q=10^6$. This excludes the remaining cases.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Outcome & Number of signed bases\\
+\midrule
+Small bases with certified simple prime divisor & 1996\\
+Large bases with certified simple prime divisor & 1600\\
+Large bases excluded by the two-prime height bound & 492\\
+\midrule
+Total & 4088\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All simple-divisor witnesses are verified by exact division and primality certificates. For a factored $F\mid N-1$ with $F^2>N$, the Pocklington conditions $a^{N-1}\equiv1\pmod N$ and $\gcd(a^{(N-1)/q}-1,N)=1$ for each prime $q\mid F$ force $F\mid r-1$ for every prime $r\mid N$. This establishes primality. The Lucas alternative uses a factored $F\mid N+1$ with $(F-1)^2>N$, the recurrence $U_0=0$, $U_1=1$, $U_{j+2}=P U_{j+1}-Q U_j$, and $\gcd(2Q(P^2-4Q),N)=1$. The conditions $U_{N+1}\equiv0\pmod N$ and $\gcd(U_{(N+1)/q},N)=1$ force the ratio of its two roots modulo $r\mid N$ to have order divisible by $F$ and dividing $r-1$ or $r+1$. Thus $r\ge F-1>\sqrt N$. Smaller primes are verified by trial division; larger certificates are verified recursively. Every arithmetic test uses exact integers. This completes the proof of Theorem~\ref{thm:main} under the stated analytic assumptions.
+
+\section*{Reproducibility and provenance}
+Run \texttt{python3 verification/verify.py} from the repository directory. The standard-library verifier regenerates the candidate set, checks rational numerical margins after the spectral constants, verifies the prime certifi\-cates, and checks the nonsquare residuals. The arithmetic checks are unconditional; the spectral exclusions are not. ChatGPT substantially assisted with literature comparison, mathematical reasoning, computational verification, and drafting. The manuscript is anonymous; independent expert review and full formalization remain outstanding. No priority claim over unpublished work is made.
+
+\begin{thebibliography}{9}
+\bibitem{pham} M. K. Pham, \emph{Spectral Height Bounds for Goormaghtigh's Conjecture and Powerful Repunits}, Hexagon 2612.03209v1, Dec. 17, 2026. \url{https://hexagonmath.org/2612.03209v1}.
+\bibitem{kummer} M. K. Pham, \emph{Rational Kummer Spectral Bounds}, Hexagon 2612.02660v1, Dec. 16, 2026. \url{https://hexagonmath.org/2612.02660v1}.
+\bibitem{spectral} OpenAI, \emph{Absolute spectral height inequalities on the projective line}, preprint, Dec. 14, 2026. \url{https://github.com/openai/math}.
+\bibitem{emw} OpenAI, \emph{The Erd\H{o}s--Mollin--Walsh conjecture and gaps in powerful progressions}, preprint, Dec. 14, 2026. \url{https://github.com/openai/math}.
+\end{thebibliography}
+\end{document}
