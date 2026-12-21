@@ -1,0 +1,28 @@
+{
+  "n10": {
+    "pairs": 303791,
+    "first": 2,
+    "both": 0,
+    "survivors": []
+  },
+  "n11_square": {
+    "n": 11,
+    "A": 35000,
+    "P": 331,
+    "activePrimes": 65,
+    "rem": 0,
+    "coprime": 0,
+    "hits": []
+  },
+  "n11_cube": {
+    "A": 9810,
+    "P": 5000000,
+    "eligible": 34867,
+    "roots": 348670,
+    "incidences": 24560,
+    "unique": 24557,
+    "after11": 22512,
+    "hits": []
+  },
+  "remaining": "Not rerun in this revision; see verify_remaining.sage."
+}
